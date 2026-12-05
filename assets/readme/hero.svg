@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Token 用量统计器 · Token Usage Monitor</title>
+  <desc id="desc">macOS 菜单栏小工具：菜单栏直接显示 Claude Code 与 Codex 的 5 小时用量百分比，点开面板查看 5 小时窗口、每周窗口和重置时间，颜色在 70% 和 85% 处由绿转橙再转红。右侧为界面示意，数值为示例。</desc>
+
+  <defs>
+    <clipPath id="canvas"><rect width="1200" height="420" rx="24"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#canvas)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif">
+    <rect width="1200" height="420" fill="#101113"/>
+
+    <!-- macOS menu bar: the project's native surface -->
+    <g id="menubar">
+      <rect width="1200" height="44" fill="#1D1E21"/>
+      <line x1="0" y1="44.5" x2="1200" y2="44.5" stroke="#2C2D31"/>
+      <!-- app status item -->
+      <rect x="738" y="7" width="258" height="30" rx="7" fill="#33353A"/>
+      <g font-size="20" font-weight="600">
+        <text x="752" y="29" fill="#A9A9AE">Claude</text>
+        <text x="820" y="29" fill="#F2F2F0">42%</text>
+        <text x="882" y="29" fill="#A9A9AE">Codex</text>
+        <text x="944" y="29" fill="#F2F2F0">76%</text>
+      </g>
+      <text x="1144" y="29" font-size="18" fill="#A9A9AE" text-anchor="end">周五 22:14</text>
+    </g>
+
+    <!-- title block -->
+    <g id="title-block" transform="translate(56 0)">
+      <text x="0" y="112" font-family="'SF Mono', Menlo, monospace" font-size="18" fill="#8E8E93" letter-spacing="0.5">macOS 菜单栏 · Claude Code + Codex</text>
+      <text x="0" y="182" font-size="60" font-weight="700" fill="#F2F2F0">Token 用量统计器</text>
+      <text x="0" y="230" font-size="26" fill="#C9C9CD">抬眼看菜单栏，</text>
+      <text x="0" y="266" font-size="26" fill="#C9C9CD">就知道 5 小时和每周额度还剩多少</text>
+
+      <!-- threshold scale: the app's own colour rule (70% / 85%) -->
+      <g id="threshold" transform="translate(0 302)">
+        <rect x="0" y="0" width="392" height="8" rx="4" fill="#34C759"/>
+        <rect x="392" y="0" width="84" height="8" fill="#FF9F0A"/>
+        <rect x="476" y="0" width="84" height="8" rx="4" fill="#FF453A"/>
+        <rect x="476" y="0" width="8" height="8" fill="#FF453A"/>
+        <g font-family="'SF Mono', Menlo, monospace" font-size="18" fill="#8E8E93">
+          <text x="0" y="34">颜色阈值</text>
+          <text x="392" y="34" text-anchor="middle">70%</text>
+          <text x="476" y="34" text-anchor="middle">85%</text>
+          <text x="560" y="34" text-anchor="end">100%</text>
+        </g>
+      </g>
+
+      <g font-family="'SF Mono', Menlo, monospace" font-size="18" fill="#6E6E73">
+        <text x="0" y="380">macOS 14+ · Swift · 中文 / English / 日本語 · MIT</text>
+      </g>
+    </g>
+
+    <!-- popover hanging from the status item (UI sketch, sample values) -->
+    <g id="popover">
+      <path d="M867 52 l12 12 h-24 z" fill="#222326" stroke="#36373C"/>
+      <rect x="690" y="63" width="454" height="321" rx="14" fill="#222326" stroke="#36373C"/>
+      <rect x="856" y="62" width="22" height="4" fill="#222326"/>
+
+      <g transform="translate(716 0)">
+        <!-- Claude Code -->
+        <text x="0" y="100" font-size="22" font-weight="700" fill="#F2F2F0">Claude Code</text>
+        <text x="0" y="134" font-size="20" fill="#A9A9AE">5 小时</text>
+        <text x="402" y="134" font-size="24" font-weight="700" fill="#34C759" text-anchor="end">42%</text>
+        <rect x="0" y="144" width="402" height="8" rx="4" fill="#3A3B40"/>
+        <rect x="0" y="144" width="169" height="8" rx="4" fill="#34C759"/>
+        <text x="0" y="176" font-size="18" fill="#7C7C82">剩余 2小时18分（00:32 重置）</text>
+        <text x="0" y="206" font-size="20" fill="#A9A9AE">每周</text>
+        <text x="402" y="206" font-size="20" fill="#34C759" text-anchor="end">31%</text>
+
+        <line x1="0" y1="224" x2="402" y2="224" stroke="#36373C"/>
+
+        <!-- Codex -->
+        <text x="0" y="258" font-size="22" font-weight="700" fill="#F2F2F0">Codex</text>
+        <text x="0" y="292" font-size="20" fill="#A9A9AE">5 小时</text>
+        <text x="402" y="292" font-size="24" font-weight="700" fill="#FF9F0A" text-anchor="end">76%</text>
+        <rect x="0" y="302" width="402" height="8" rx="4" fill="#3A3B40"/>
+        <rect x="0" y="302" width="306" height="8" rx="4" fill="#FF9F0A"/>
+        <text x="0" y="334" font-size="18" fill="#7C7C82">剩余 47分（23:01 重置）</text>
+        <text x="0" y="364" font-size="20" fill="#A9A9AE">每周</text>
+        <text x="402" y="364" font-size="20" fill="#34C759" text-anchor="end">12%</text>
+      </g>
+    </g>
+  </g>
+</svg>

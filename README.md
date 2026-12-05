@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Token 用量统计器：macOS 菜单栏显示 Claude Code 与 Codex 的 5 小时用量，点开面板查看 5 小时、每周窗口和重置时间（界面示意，数值为示例）">
+</p>
+
 # Token 用量统计器
 
 一个轻量的 macOS 菜单栏应用，用来显示 Claude Code 和 Codex 的 Token / 使用率状态。
